@@ -1,20 +1,29 @@
 # AI Knowledge Assistant
 
-An AI-powered Knowledge Assistant built using Spring Boot, Spring AI, PostgreSQL pgvector, Ollama, and Apache Tika.
+An AI-powered Knowledge Assistant built using Spring Boot, Spring AI, PostgreSQL (pgvector), Ollama, Apache Tika, and JWT Authentication.
 
 ## Overview
 
-This application allows users to:
+AI Knowledge Assistant is a Retrieval-Augmented Generation (RAG) application that allows users to upload documents and ask questions based only on the uploaded content.
 
-- Register and login using JWT Authentication
-- Upload PDF and text documents
-- Extract document content using Apache Tika
-- Split documents into semantic chunks
-- Generate embeddings using Ollama (nomic-embed-text)
-- Store embeddings inside PostgreSQL using pgvector
-- Perform semantic similarity search over uploaded documents
+The application extracts text from documents, converts them into semantic embeddings, stores them in PostgreSQL using pgvector, retrieves the most relevant document chunks for a user's query, and generates AI-powered answers using a Large Language Model (LLM).
 
-This project is being developed as a Retrieval-Augmented Generation (RAG) application.
+---
+
+## Features
+
+- User Registration & Login
+- JWT Authentication
+- Secure REST APIs
+- PDF & Text File Upload
+- Apache Tika Document Parsing
+- Intelligent Text Chunking
+- Vector Embedding Generation
+- PostgreSQL + pgvector Storage
+- Semantic Similarity Search
+- Retrieval-Augmented Generation (RAG)
+- AI-powered Question Answering
+- Multi-document Knowledge Search
 
 ---
 
@@ -22,17 +31,19 @@ This project is being developed as a Retrieval-Augmented Generation (RAG) applic
 
 ### Backend
 - Java 21
-- Spring Boot
+- Spring Boot 3
 - Spring Security
 - Spring Data JPA
 - Spring AI
+- Maven
 
 ### Database
 - PostgreSQL
 - pgvector
 
-### AI
+### AI & Machine Learning
 - Ollama
+- llama3.2
 - nomic-embed-text
 
 ### Document Processing
@@ -41,79 +52,94 @@ This project is being developed as a Retrieval-Augmented Generation (RAG) applic
 ### Authentication
 - JWT
 
-### Build Tool
-- Maven
+---
+
+## Architecture
+
+```text
+                    User
+                      │
+                      ▼
+             Upload PDF / TXT
+                      │
+                      ▼
+               Apache Tika Parser
+                      │
+                      ▼
+                 Text Chunking
+                      │
+                      ▼
+         nomic-embed-text (Ollama)
+                      │
+                      ▼
+         PostgreSQL + pgvector
+                      │
+                      ▼
+            Semantic Similarity Search
+                      │
+                      ▼
+            Retrieved Context Chunks
+                      │
+                      ▼
+              Prompt Construction
+                      │
+                      ▼
+           llama3.2 (Ollama LLM)
+                      │
+                      ▼
+                 AI Generated Answer
+```
 
 ---
 
-## Features
+## Project Workflow
 
-- User Registration
-- User Login
-- JWT Authentication
-- Secure APIs
-- Document Upload
-- PDF Parsing
-- Text Chunking
-- Embedding Generation
-- Vector Storage
-- Semantic Search
+1. User uploads a PDF or text document.
+2. Apache Tika extracts the document content.
+3. The text is divided into semantic chunks.
+4. Embeddings are generated using **nomic-embed-text**.
+5. Embeddings are stored in PostgreSQL with **pgvector**.
+6. User asks a question.
+7. The question embedding is generated.
+8. The most relevant document chunks are retrieved using vector similarity search.
+9. Retrieved context is combined with the user's question.
+10. The prompt is sent to **llama3.2**.
+11. The AI generates an answer grounded in the uploaded documents.
 
 ---
 
-## Current Architecture
+## Current Status
 
-User
+✅ Authentication
 
-↓
+✅ File Upload
 
-Upload Document
+✅ Document Parsing
 
-↓
+✅ Text Chunking
 
-Apache Tika
+✅ Embedding Generation
 
-↓
+✅ Vector Storage
 
-Chunking
+✅ Semantic Search
 
-↓
+✅ Retrieval Pipeline
 
-Ollama Embedding Model
-
-↓
-
-PostgreSQL + pgvector
-
-↓
-
-Semantic Search
+✅ AI Answer Generation (RAG)
 
 ---
 
 ## Future Enhancements
 
-- Retrieval Augmented Generation (RAG)
-- LLM-based Answer Generation
 - Conversation Memory
+- Chat History
+- Source Citations
+- Hybrid Search (Keyword + Vector)
+- Document Collections
 - Streaming Responses
-- Multiple Document Collections
-- Admin Dashboard
-
----
-
-## Project Status
-
-Current Progress:
-
-- Authentication Complete
-- Document Upload Complete
-- Text Extraction Complete
-- Chunking Complete
-- Embedding Generation Complete
-- Vector Storage Complete
-- Semantic Search Complete
-- Answer Generation (In Progress)
+- Multiple LLM Providers (Gemini, OpenAI, Groq)
+- Cloud Deployment
 
 ---
 

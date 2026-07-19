@@ -20,13 +20,13 @@ public class RetrievalController {
 
     private final RetrievalService retrievalService;
 
-    @PostMapping("/search")
-    public ResponseEntity<List<SearchResultDto>> search(@Valid @RequestBody SearchRequest request)
-    {
-        List<SearchResultDto> results = retrievalService.search(request.getQuestion());
-
-        return ResponseEntity.ok(results);
-    }
+//    @PostMapping("/search")
+//    public ResponseEntity<List<SearchResultDto>> search(@Valid @RequestBody SearchRequest request)
+//    {
+//        List<SearchResultDto> results = retrievalService.search(request.getQuestion());
+//
+//        return ResponseEntity.ok(results);
+//    }
 
 
 
